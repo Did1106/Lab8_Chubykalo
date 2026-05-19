@@ -1,0 +1,48 @@
+﻿<Window x:Class="Lab8_Chubykalo.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WPF Текстовий Редактор (100 балів)" Height="550" Width="800">
+
+    <Window.CommandBindings>
+        <CommandBinding Command="ApplicationCommands.Open" Executed="Open_Executed" />
+        <CommandBinding Command="ApplicationCommands.Save" Executed="Save_Executed" />
+    </Window.CommandBindings>
+
+    <DockPanel>
+        <Menu DockPanel.Dock="Top" Background="#F0F0F0" Padding="3">
+            <MenuItem Header="Файл" Name="menuFile">
+                <MenuItem Header="Нова вкладка" Name="menuNewTab" Click="menuNewTab_Click"/>
+                <MenuItem Command="ApplicationCommands.Open" Header="Відкрити..." Name="menuOpen"/>
+                <MenuItem Command="ApplicationCommands.Save" Header="Зберегти як RTF..." Name="menuSave"/>
+                <Separator />
+                <MenuItem Header="Вихід" Name="menuExit" Click="menuExit_Click"/>
+            </MenuItem>
+            <MenuItem Header="Мова (Language)" Name="menuLang">
+                <MenuItem Header="Українська" Click="menuLangUA_Click"/>
+                <MenuItem Header="English" Click="menuLangEN_Click"/>
+            </MenuItem>
+        </Menu>
+
+        <ToolBar DockPanel.Dock="Top" Padding="5">
+            <Button Command="ApplicationCommands.Open" ToolTip="Відкрити">📂</Button>
+            <Button Command="ApplicationCommands.Save" ToolTip="Зберегти">💾</Button>
+            <Separator />
+            <ToggleButton Command="EditingCommands.ToggleBold" Name="btnBold" ToolTip="Жирний" FontWeight="Bold">B</ToggleButton>
+            <ToggleButton Command="EditingCommands.ToggleItalic" Name="btnItalic" ToolTip="Курсив" FontStyle="Italic">I</ToggleButton>
+            <ToggleButton Command="EditingCommands.ToggleUnderline" Name="btnUnderline" ToolTip="Підкреслений">
+                <TextBlock TextDecorations="Underline">U</TextBlock>
+            </ToggleButton>
+            <Separator />
+            <ComboBox Name="cmbFontFamily" Width="140" SelectionChanged="cmbFontFamily_SelectionChanged" />
+            <ComboBox Name="cmbFontSize" Width="50" IsEditable="True" TextBoxBase.TextChanged="cmbFontSize_TextChanged" />
+            <Separator />
+            <RadioButton Command="EditingCommands.AlignLeft" ToolTip="По лівому краю" GroupName="Align">|←</RadioButton>
+            <RadioButton Command="EditingCommands.AlignCenter" ToolTip="По центру" GroupName="Align">↔</RadioButton>
+            <RadioButton Command="EditingCommands.AlignRight" ToolTip="По правому краю" GroupName="Align">→|</RadioButton>
+            <Separator />
+            <Button Name="btnInsertImage" Click="btnInsertImage_Click" ToolTip="Вставити зображення" FontWeight="Bold">🖼 Вставити Фото</Button>
+        </ToolBar>
+
+        <TabControl x:Name="tabControl" Margin="5"/>
+    </DockPanel>
+</Window>
